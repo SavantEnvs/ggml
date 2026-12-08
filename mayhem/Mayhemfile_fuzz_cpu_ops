@@ -1,0 +1,11 @@
+project: savantenvs/ggml
+target: fuzz_cpu_ops
+
+cmds:
+  - cmd: /mayhem/fuzz_cpu_ops
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_cpu_ops/testsuite
