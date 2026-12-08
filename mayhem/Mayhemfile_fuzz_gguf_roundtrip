@@ -1,0 +1,11 @@
+project: savantenvs/ggml
+target: fuzz_gguf_roundtrip
+
+cmds:
+  - cmd: /mayhem/fuzz_gguf_roundtrip
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_gguf_roundtrip/testsuite

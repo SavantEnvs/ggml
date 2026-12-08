@@ -1,0 +1,11 @@
+project: savantenvs/ggml
+target: fuzz_gpt_vocab
+
+cmds:
+  - cmd: /mayhem/fuzz_gpt_vocab
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_gpt_vocab/testsuite
